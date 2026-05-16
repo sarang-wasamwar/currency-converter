@@ -1,0 +1,200 @@
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --input-border: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+}
+
+.converter-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 24px;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.converter-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255,255,255,0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.converter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.input-group, .selector-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+}
+
+label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+input[type="number"], select {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border: 2px solid var(--input-border);
+    border-radius: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+    background-color: white;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+}
+
+input[type="number"]:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.currency-selectors {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.selector-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.swap-btn {
+    background: white;
+    border: 2px solid var(--input-border);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.swap-btn:hover {
+    background: #f8fafc;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: rotate(180deg);
+}
+
+.swap-btn:active {
+    transform: rotate(180deg) scale(0.9);
+}
+
+.convert-btn {
+    width: 100%;
+    padding: 18px;
+    margin-top: 24px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.convert-btn:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.convert-btn:active {
+    transform: scale(0.98);
+}
+
+.result-container {
+    margin-top: 28px;
+    padding: 24px;
+    background: rgba(99, 102, 241, 0.08);
+    border-radius: 16px;
+    text-align: center;
+    border: 2px dashed rgba(99, 102, 241, 0.3);
+}
+
+#resultText {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+/* 
+   BUG 3: Dropdown UI styling looks slightly inconsistent 
+*/
+/* TODO: Improve dropdown styling */
+.unstyled-dropdown {
+    border-radius: 0px !important;
+    border: 3px dashed #ef4444 !important;
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    font-weight: bold;
+}
+
+.unstyled-dropdown:focus {
+    box-shadow: none !important;
+    border-color: #dc2626 !important;
+}
+
+@media (max-width: 480px) {
+    .currency-selectors {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .swap-btn {
+        margin-top: 8px;
+        margin-bottom: 8px;
+        transform: rotate(90deg);
+    }
+    
+    .swap-btn:hover {
+        transform: rotate(270deg);
+    }
+}
