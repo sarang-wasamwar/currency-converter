@@ -47,23 +47,18 @@ currency-converter/
 
 ## Contribution Guide
 
-1. Find an issue you want to work on (see Sample GitHub Issues below).
+1. Find an issue you want to work on.
 2. Create a new branch: `git checkout -b fix-issue-name`
 3. Make your changes and commit them: `git commit -m "Fixed missing validation"`
 4. Push everything to your branch: `git push origin fix-issue-name`
 5. Open a Pull Request (PR) in this repository!
 
-## Sample GitHub Issues
+## Contact
 
-We have intentionally left some minor bugs and missing features for you to solve! Look for `// TODO:` comments inside the code.
+Name: Yash Jadhav
 
-1. **Fix Incorrect Conversion Logic**
-   The conversion function isn't giving the right values! Find the bug in the formula (`script.js`) and fix decimal precision so output isn't too long.
-2. **Add Currency Swap Button Functionality**
-   The swap button swaps the selected values in the dropdowns but doesn't auto-calculate the conversion after swapping (`script.js`).
-3. **Improve Dropdown UI**
-   The styling for the "To Currency" dropdown looks terribly out of place compared to the overall premium UI (`style.css`).
-4. **Fix Invalid Input Handling Bug**
-   The calculator attempts to process empty and negative numbers instead of showing a friendly error message (`script.js`).
+Email: yash.jadhav241@pccoepune.org
 
-Happy Hacking!
+## License
+
+This project is licensed under the MIT License.
