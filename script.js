@@ -21,8 +21,9 @@ convertBtn.addEventListener('click', () => {
 
     // BUG 4: Invalid input handling is partially implemented
     // TODO: Handle invalid input edge cases
-    if (amount === 0) {
-        alert("Please enter a valid amount!");
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid positive amount!");
+        resultText.innerHTML = "" ;
         return;
     }
     // Note: It doesn't handle empty strings, NaN, or negative inputs properly!
@@ -33,10 +34,11 @@ convertBtn.addEventListener('click', () => {
     // BUG 1: Slight bug in conversion calculation logic
     // TODO: Fix incorrect conversion calculation logic
     // The correct formula should be: (amount / exchangeRates[fromCurrency]) * exchangeRates[toCurrency];
-    let convertedAmount = (amount * exchangeRates[fromCurrency]) / exchangeRates[toCurrency];
+    let convertedAmount = (amount / exchangeRates[fromCurrency]) * exchangeRates[toCurrency];
 
     // TODO: Fix decimal precision
     // It currently displays very long decimal strings
+    convertedAmount = convertedAmount.toFixed(2) ;
     resultText.innerHTML = `${amount} ${fromCurrency} = ${convertedAmount} ${toCurrency}`;
 });
 
@@ -49,4 +51,5 @@ swapBtn.addEventListener('click', () => {
     toCurrencyDropdown.value = temp;
     
     // Hint: Maybe we should run the conversion automatically after swapping?
+    convertBtn.click() ;
 });
