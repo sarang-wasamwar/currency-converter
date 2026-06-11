@@ -51,5 +51,5 @@ swapBtn.addEventListener('click', () => {
     toCurrencyDropdown.value = temp;
     
     // Hint: Maybe we should run the conversion automatically after swapping?
-    convertBtn.click() ;
+    convertBtn.click() ; // I Uncommented this line to trigger conversion after swapping currencies 
 });
